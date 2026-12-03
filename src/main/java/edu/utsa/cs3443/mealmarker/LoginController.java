@@ -3,7 +3,6 @@ package edu.utsa.cs3443.mealmarker;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
-import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
@@ -51,7 +50,7 @@ public class LoginController {
                 sideBarController.initData(user);
 
                 Stage stage = (Stage) loginButton.getScene().getWindow();
-                stage.getScene().setRoot(root);
+                MealMarkerApplication.setRootView(stage, root);
             } catch (IOException e) {
                 System.out.println(e.getMessage());
             }
@@ -68,7 +67,7 @@ public class LoginController {
             Parent root = loader.load();
 
             Stage stage = (Stage) createAccountButton.getScene().getWindow();
-            stage.getScene().setRoot(root);
+            MealMarkerApplication.setRootView(stage, root);
         } catch (IOException e) {
             e.printStackTrace();
             showAlert("Navigation Error",
@@ -83,7 +82,7 @@ public class LoginController {
             Parent root = loader.load();
 
             Stage stage = (Stage) loginButton.getScene().getWindow();
-            stage.getScene().setRoot(root);
+            MealMarkerApplication.setRootView(stage, root);
         } catch (IOException e) {
             e.printStackTrace();
             showAlert("Navigation Error",
@@ -92,10 +91,10 @@ public class LoginController {
     }
 
     private void showAlert(String title, String message) {
-        Alert alert = new Alert(Alert.AlertType.INFORMATION);
-        alert.setTitle(title);
-        alert.setHeaderText(null);
-        alert.setContentText(message);
-        alert.showAndWait();
+        MealMarkerApplication.showAlert(
+                loginButton != null && loginButton.getScene() != null ? loginButton.getScene().getWindow() : null,
+                title,
+                message
+        );
     }
 }
